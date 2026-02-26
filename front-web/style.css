@@ -1,0 +1,388 @@
+:root {
+    /* Color Palette */
+    --deep-blue: #020b16;  /* Deepest night blue */
+    --santorini-blue: #005f99; /* Classic Greek blue */
+    --neon-cyan: #00f2e7;    /* Tokyo Cyan */
+    --neon-magenta: #ff00ff; /* Tokyo Neon Pink */
+    --white: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    
+    /* Gradients */
+    --main-gradient: linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta));
+    --blue-gradient: linear-gradient(to bottom, #020b16, #0A1E32);
+
+    /* Fonts */
+    --font-heading: 'Cinzel', serif;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--blue-gradient);
+    color: var(--white);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* =========================================
+   HERO SECTION
+   ========================================= */
+.hero-section {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    background-image: 
+        radial-gradient(circle at 20% 80%, rgba(255, 0, 255, 0.2) 0%, transparent 40%),
+        radial-gradient(circle at 80% 20%, rgba(0, 242, 231, 0.2) 0%, transparent 40%);
+    overflow: hidden;
+}
+
+.hero-content {
+    z-index: 2;
+    padding: 2rem;
+    animation: fadeIn 1.5s ease-out;
+}
+
+.hero-title {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    background: var(--main-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 20px rgba(0, 242, 231, 0.3);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    letter-spacing: 4px;
+    margin-bottom: 3rem;
+    text-transform: uppercase;
+    color: var(--neon-cyan);
+}
+
+/* =========================================
+   BUTTON STYLES
+   ========================================= */
+.cta-button {
+    display: inline-block;
+    padding: 1rem 3rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-decoration: none;
+    color: var(--deep-blue);
+    background: var(--main-gradient);
+    border-radius: 50px;
+    position: relative;
+    z-index: 1;
+    transition: all 0.5s ease;
+    box-shadow: 0 0 15px var(--neon-cyan);
+    overflow: hidden;
+    border: none;
+    cursor: pointer;
+}
+
+/* Rainbow Animated Border Effect helper */
+.cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(45deg, 
+        #ff0000, #ff7300, #fffb00, #48ff00, 
+        #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+    background-size: 400%;
+    z-index: -1;
+    filter: blur(5px);
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    animation: rainbow 20s linear infinite;
+}
+
+.cta-button:hover {
+    color: var(--white);
+    transform: scale(1.05);
+    box-shadow: 
+        0 0 20px var(--neon-magenta),
+        0 0 40px var(--neon-cyan);
+    text-shadow: 0 0 5px rgba(0,0,0,0.5);
+}
+
+.cta-button:hover::before {
+    opacity: 1;
+}
+
+@keyframes rainbow {
+    0% { background-position: 0% 0%; }
+    50% { background-position: 100% 0%; }
+    100% { background-position: 0% 0%; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   MENU SECTION (TABS)
+   ========================================= */
+.menu-section {
+    padding: 5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--white);
+    border-bottom: 2px solid var(--neon-magenta);
+    display: inline-block;
+    padding-bottom: 0.5rem;
+    left: 50%;
+    position: relative;
+    transform: translateX(-50%);
+}
+
+.tabs-container {
+    position: relative;
+}
+
+/* Hide Radio Buttons */
+input[type="radio"] {
+    display: none;
+}
+
+.tabs-labels {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.tab-label {
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    cursor: pointer;
+    border: 2px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.tab-label:hover {
+    box-shadow: 0 0 10px var(--neon-cyan);
+}
+
+/* Radio Checked State Logic */
+#tab-tapas:checked ~ .tabs-labels label[for="tab-tapas"],
+#tab-bento:checked ~ .tabs-labels label[for="tab-bento"] {
+    background: var(--neon-magenta);
+    color: var(--white);
+    border-color: var(--neon-magenta);
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.4);
+}
+
+/* Content visibility logic */
+.tab-content {
+    display: none;
+    animation: fadeContent 0.5s ease-in-out;
+}
+
+#tab-tapas:checked ~ .content-tapas {
+    display: block;
+}
+
+#tab-bento:checked ~ .content-bento {
+    display: block;
+}
+
+@keyframes fadeContent {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.menu-item {
+    background: var(--glass-bg);
+    padding: 2rem;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.menu-item:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--neon-cyan);
+}
+
+.menu-item h3 {
+    color: var(--neon-cyan);
+    margin-bottom: 0.5rem;
+}
+
+.price {
+    display: block;
+    margin-top: 1rem;
+    font-size: 1.5rem;
+    color: var(--neon-magenta);
+    font-weight: bold;
+}
+
+/* =========================================
+   GALLERY SECTION
+   ========================================= */
+.gallery-section {
+    padding: 5rem 2rem;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    cursor: pointer;
+    aspect-ratio: 1;
+}
+
+.gallery-img {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    filter: brightness(0.8);
+}
+
+.gallery-caption {
+    position: absolute;
+    bottom: -50px;
+    left: 0;
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    text-align: center;
+    transition: bottom 0.4s ease;
+    font-weight: bold;
+    font-family: var(--font-heading);
+}
+
+/* Hover Effects */
+.gallery-item:hover .gallery-img {
+    transform: scale(1.1);
+    filter: brightness(1.2);
+}
+
+.gallery-item:hover .gallery-caption {
+    bottom: 0;
+}
+
+.gallery-item:hover{
+    box-shadow: 0 0 25px var(--neon-cyan);
+}
+
+/* =========================================
+   RESERVATION FORM
+   ========================================= */
+.reservation-section {
+    padding: 5rem 2rem;
+    max-width: 600px;
+    margin: 0 auto 5rem;
+}
+
+.booking-form {
+    background: var(--glass-bg);
+    padding: 3rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.form-group {
+    margin-bottom: 2rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--neon-cyan);
+    font-weight: 600;
+}
+
+.booking-form input {
+    width: 100%;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.booking-form input:focus {
+    outline: none;
+    border-color: var(--neon-magenta);
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.3);
+}
+
+.booking-form input:valid {
+    border-color: #00ff00; /* Subtle validation */
+}
+
+/* Style date picker icon override (browser specific attempt) */
+::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+.submit-btn {
+    width: 100%;
+    text-align: center;
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    background: #000;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-title { font-size: 2.5rem; }
+    .tabs-labels { flex-direction: column; align-items: center; gap: 1rem; }
+    .tab-label { width: 100%; text-align: center; }
+}
